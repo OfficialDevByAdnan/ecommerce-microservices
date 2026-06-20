@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['api-gateway:3000']
+    
+  - job_name: 'services'
+    static_configs:
+      - targets: 
+        - 'product-service:3001'
+        - 'cart-service:3002'
+        - 'order-service:3005'
+        - 'payment-service:3003'
+        - 'auth-service:3004'
+        - 'notification-service:3006'
+        - 'analytics-service:3007'
+
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['rabbitmq:15672']
+
+  - job_name: 'mongodb'
+    static_configs:
+      - targets: ['mongodb:27017']
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
